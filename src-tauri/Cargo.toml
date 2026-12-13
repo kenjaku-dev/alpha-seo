@@ -1,0 +1,58 @@
+[package]
+name = "alpha-seo"
+version = "0.1.0"
+description = "Open-source local desktop SEO auditing tool"
+authors = ["Alpha SEO Contributors"]
+license = "MIT"
+edition = "2021"
+
+[lib]
+name = "alpha_seo_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[features]
+default = []
+cwv-browser = ["dep:chromiumoxide"]
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "net", "io-util"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "gzip", "brotli", "deflate", "charset", "http2"] }
+scraper = "0.22"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+url = { version = "2", features = ["serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+quick-xml = "0.37"
+uuid = { version = "1", features = ["v4"] }
+futures = "0.3"
+sha2 = "0.11"
+rayon = "1"
+chromiumoxide = { version = "0.7", default-features = false, features = ["tokio-runtime"], optional = true }
+askama = "0.12"
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+
+# Low-RAM, fast incremental development builds (keep dependency debuginfo stripped)
+[profile.dev]
+debug = "line-tables-only"
+incremental = true
+
+[profile.dev.package."*"]
+debug = 0
+opt-level = 0
+
+# Compact, stripped release binary without fat-LTO memory spikes
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 4
+strip = "symbols"
+panic = "abort"

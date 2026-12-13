@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alpha SEO Audit Report — {{ root_url }}</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --critical: #ef4444;
+      --high: #f97316;
+      --medium: #eab308;
+      --low: #3b82f6;
+      --info: #6b7280;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      padding: 32px 24px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+    }
+    h1 { margin: 0; font-size: 1.75rem; }
+    h2 { margin: 28px 0 12px; font-size: 1.2rem; }
+    .meta { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    .score-box {
+      background: var(--card);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px 20px;
+      text-align: center;
+    }
+    .score-val { font-size: 1.8rem; font-weight: 800; color: var(--accent); }
+    .score-lbl { font-size: 0.75rem; text-transform: uppercase; color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .kpi .label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; }
+    .kpi .value { font-size: 1.4rem; font-weight: 700; margin-top: 4px; }
+    .issue {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      break-inside: avoid;
+    }
+    .issue-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .sev-critical { background: rgba(239,68,68,0.18); color: #fca5a5; }
+    .sev-high { background: rgba(249,115,22,0.18); color: #fdba74; }
+    .sev-medium { background: rgba(234,179,8,0.18); color: #fde047; }
+    .sev-low { background: rgba(59,130,246,0.18); color: #93c5fd; }
+    .sev-info { background: rgba(107,114,128,0.22); color: #d1d5db; }
+    .code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .url {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      color: #93c5fd;
+      margin-top: 6px;
+      word-break: break-all;
+    }
+    .rec { color: var(--muted); font-size: 0.9rem; margin: 6px 0 0; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 10px; overflow: hidden; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+    th { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; }
+    @media print {
+      :root {
+        color-scheme: light;
+        --bg: #ffffff;
+        --card: #f8fafc;
+        --border: #cbd5e1;
+        --text: #0f172a;
+        --muted: #475569;
+      }
+      body { padding: 12px; }
+      .url { color: #1d4ed8; }
+      .sev-critical, .sev-high, .sev-medium, .sev-low, .sev-info {
+        border: 1px solid #94a3b8;
+        color: #0f172a;
+        background: #f1f5f9;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Alpha SEO Audit Report</h1>
+        <div class="meta">Target: {{ root_url }} · Generated: {{ generated_at }} · Duration: {{ duration_ms }} ms</div>
+      </div>
+      <div class="score-box">
+        <div class="score-val">{{ health_score }}/100</div>
+        <div class="score-lbl">SEO Health Score</div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="kpi"><div class="label">Pages Crawled</div><div class="value">{{ total_pages }}</div></div>
+      <div class="kpi"><div class="label">Total Findings</div><div class="value">{{ total_issues }}</div></div>
+      <div class="kpi"><div class="label">Critical</div><div class="value">{{ critical_count }}</div></div>
+      <div class="kpi"><div class="label">High</div><div class="value">{{ high_count }}</div></div>
+      <div class="kpi"><div class="label">Medium</div><div class="value">{{ medium_count }}</div></div>
+      <div class="kpi"><div class="label">Low</div><div class="value">{{ low_count }}</div></div>
+      <div class="kpi"><div class="label">Info</div><div class="value">{{ info_count }}</div></div>
+    </section>
+
+    <h2>Executive Summary — Top Priority Issues</h2>
+    {% if top_issues.is_empty() %}
+      <div class="issue">No actionable critical, high, medium, or low issues were found.</div>
+    {% else %}
+      {% for issue in top_issues %}
+        <article class="issue">
+          <div class="issue-top">
+            <span class="badge {{ issue.severity_class }}">{{ issue.severity_label }}</span>
+            <strong>{{ issue.title }}</strong>
+            <span class="code">{{ issue.code }}</span>
+            <span class="code">Priority {{ issue.priority_score }}</span>
+          </div>
+          {% if !issue.url.is_empty() %}
+            <div class="url">{{ issue.url }}</div>
+          {% endif %}
+          <p style="margin:6px 0 0">{{ issue.message }}</p>
+          <p class="rec"><strong>Recommendation:</strong> {{ issue.recommendation }}</p>
+        </article>
+      {% endfor %}
+    {% endif %}
+
+    <h2>Detailed Findings ({{ total_issues }})</h2>
+    {% for issue in issues %}
+      <article class="issue">
+        <div class="issue-top">
+          <span class="badge {{ issue.severity_class }}">{{ issue.severity_label }}</span>
+          <strong>{{ issue.title }}</strong>
+          <span class="code">{{ issue.code }}</span>
+          <span class="code">{{ issue.category_label }}</span>
+          <span class="code">Priority {{ issue.priority_score }}</span>
+        </div>
+        {% if !issue.url.is_empty() %}
+          <div class="url">{{ issue.url }}</div>
+        {% endif %}
+        <p style="margin:6px 0 0">{{ issue.message }}</p>
+        <p class="rec"><strong>Recommendation:</strong> {{ issue.recommendation }}</p>
+      </article>
+    {% endfor %}
+
+    <h2>Crawled Pages ({{ total_pages }})</h2>
+    <table>
+      <thead>
+        <tr><th>URL</th><th>Status</th><th>Depth</th><th>Time (ms)</th><th>Size (KB)</th><th>Links</th></tr>
+      </thead>
+      <tbody>
+        {% for page in pages %}
+          <tr>
+            <td class="url">{{ page.url }}</td>
+            <td>{{ page.status }}</td>
+            <td>{{ page.depth }}</td>
+            <td>{{ page.response_time_ms }}</td>
+            <td>{{ page.size_kb }}</td>
+            <td>{{ page.outgoing_links_count }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

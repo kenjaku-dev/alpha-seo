@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <linearGradient id="alphaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#cbd5e1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded dark slate app tile -->
+  <rect x="48" y="48" width="928" height="928" rx="220" fill="url(#bgGrad)" stroke="#334155" stroke-width="24" />
+
+  <!-- Subtle inner radar halo -->
+  <circle cx="476" cy="476" r="290" fill="none" stroke="#10b981" stroke-opacity="0.16" stroke-width="22" />
+
+  <!-- Magnifying glass ring (SEO audit lens) -->
+  <circle cx="476" cy="476" r="236" fill="#0f172a" fill-opacity="0.72" stroke="url(#accentGrad)" stroke-width="44" />
+
+  <!-- Magnifying glass handle -->
+  <line x1="654" y1="654" x2="808" y2="808" stroke="url(#accentGrad)" stroke-width="64" stroke-linecap="round" />
+
+  <!-- Rising SEO trend dot accent -->
+  <circle cx="642" cy="308" r="28" fill="#34d399" />
+
+  <!-- Crisp geometric Alpha (α) glyph path -->
+  <path
+    d="M 556 382 C 542 414 529 448 515 478 C 495 416 460 374 406 374 C 338 374 292 430 292 504 C 292 578 336 630 402 630 C 454 630 488 598 512 552 C 522 598 544 628 584 628 C 606 628 624 618 634 606 L 614 568 C 606 575 598 579 590 579 C 569 579 557 556 549 514 C 570 474 590 426 608 382 Z
+       M 412 582 C 371 582 346 550 346 502 C 346 454 372 422 412 422 C 454 422 480 460 492 508 C 476 552 448 582 412 582 Z"
+    fill="url(#alphaGrad)"
+  />
+</svg>
